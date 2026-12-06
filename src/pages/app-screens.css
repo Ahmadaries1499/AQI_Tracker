@@ -26,3 +26,7 @@
 .map-marker { border: 0; }.map-favourite { position: absolute; top: 538px; left: 55px; z-index: 1; border: 0; background: transparent; font-size: 24px; color: #0f766e; }
 .compare-chart { position: relative; }.chart-axis { position: absolute; left: 16px; top: 45px; height: 210px; display: flex; flex-direction: column; justify-content: space-between; color: #4a5b73; font-size: 10px; }.comparison-note { margin: 8px 16px; font-size: 13px; }.compare-dialog button[aria-pressed="true"] { border: 2px solid #0f766e; background: #e5f4f1; }
 .compare-reading b.unhealthy-reading { background: #c9302c; color: white; }
+.map-marker.m1, .map-marker.m2, .map-marker.m3 { color: #000; }
+.map-legend span:nth-child(1) { color: #11612c; }.map-legend span:nth-child(2) { color: #725500; }.map-legend span:nth-child(3) { color: #9a3e00; }.map-legend span:nth-child(4) { color: #b91c1c; }
+.map-search .search-icon { position: absolute; left: 29px; top: 15px; }
+.search-top .search-icon { flex: none; }

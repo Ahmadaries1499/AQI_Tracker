@@ -2,9 +2,12 @@
 .screen-header { height: 80px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9px; background: white; border-bottom: 1.5px solid #d1def0; position: relative; }
 .screen-header h1 { margin: 0; color: #000; font-size: 24px; line-height: normal; font-weight: 700; }
 .screen-back { position: absolute; left: 16px; bottom: 8px; background: none; border: 0; font-size: 30px; }
+.screen-back { width: 32px; height: 32px; display: grid; place-items: center; }
+.back-icon { transform: rotate(180deg) scale(1.4); }
 .screen-content { padding-bottom: 85px; }
 .screen-nav { position: absolute; bottom: 0; width: 100%; height: 68.35px; overflow: hidden; }
 .screen-nav .bottom-navigation { width: 349.2px; max-width: none; transform: scale(1.11684); transform-origin: top left; }
+.screen-nav .bottom-navigation button:focus-visible { outline-offset: -3px; }
 .screen-intro { margin: 14px 16px; font-size: 14px; line-height: 17px; color: #4a5b73; }
 .guide-list { display: grid; gap: 12px; margin: 20px 16px; }
 .guide-card { background: white; border: 1px solid #d1def0; border-radius: 14px; padding: 13px; }
@@ -30,6 +33,7 @@
 .saved-city button { padding: 0 12px; }
 .reading { width: 52px; height: 52px; border-radius: 12px; color: white; display: grid; place-content: center; text-align: center; font-size: 20px; font-weight: 700; line-height: 20px; }
 .reading small { font-size: 10px; }.reading.red { background: #c9302c; }.reading.green { background: #1b7f46; }
+.reading.orange { background: #f08a24; color: #000; }
 .settings-card { margin: 14px 16px 22px; padding: 16px; border: 1px solid #d1def0; border-radius: 14px; background: white; }
 .settings-card:first-child { min-height: 176px; }
 .settings-card strong { font-size: 16px; }.text-slider { display: flex; gap: 10px; align-items: center; color: #4a5b73; margin: 12px 0; }.text-slider input { flex: 1; }.text-slider b { font-size: 24px; }
@@ -49,3 +53,23 @@
 .app-preferences[data-high-contrast="true"] .phone-screen :is(.guide-card, .saved-city, .settings-card, .sources-card, .compare-chart, .compare-reading, .screen-header, .bottom-navigation, .settings-preview) { background: #fff; color: #000; border-color: #000; }
 .app-preferences[data-high-contrast="true"] .phone-screen :is(.screen-intro, .guide-card__labels small, .latest-label, .chart-axis, .chart-days) { color: #000; }
 .app-preferences[data-high-contrast="true"] .phone-screen :is(button, input, select):focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+@media (max-width: 389px) {
+  .screen-nav .bottom-navigation { width: 100%; height: 100%; max-width: 100%; transform: none; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-right: 0; }
+  .screen-nav .bottom-navigation button { font-size: 12px; }
+  .app-preferences[data-text-size] .screen-nav .bottom-navigation button { font-size: 12px; }
+  .phone-screen .map-search { width: calc(100% - 40px); left: 20px; }
+  .phone-screen .map-picture { left: 50%; transform: translateX(-50%); width: min(330px, calc(100% - 30px)); }
+  .phone-screen .map-picture .m4 { left: auto; right: 10px; }
+  .phone-screen .map-selected { left: 50%; transform: translateX(-50%); max-width: calc(100% - 48px); }
+  .phone-screen .map-favourite { left: max(30px, calc(50% - 137px)); }
+  .phone-screen .city-gauge, .phone-screen .day-gauge { left: 50%; transform: translateX(-50%); }
+  .phone-screen .day-advice { left: 50%; width: min(315px, calc(100% - 32px)); transform: translateX(-50%); }
+  .phone-screen .advice-page { padding-left: 16px; padding-right: 16px; }
+  .phone-screen .welcome-logo { left: 50%; transform: translateX(-50%); }
+  .phone-screen .onboarding-visual { left: 50%; transform: translateX(-50%); }
+  .phone-screen .onboarding-button { left: 50%; transform: translateX(-50%); }
+  .phone-screen .onboarding-dots { left: 50%; transform: translateX(-50%); }
+  .phone-screen .trend-compare { max-width: calc(100% - 48px); }
+  .phone-screen .compare-tabs { flex-wrap: wrap; }
+  .phone-screen .compare-dialog { width: min(342px, calc(100% - 32px)); }
+}

@@ -1,13 +1,14 @@
 import { useState, type ReactNode } from 'react'
 import { BottomNavigation, type NavigationTab } from '../components/shared/BottomNavigation'
 import chevron from '../assets/figma/guide-chevron.svg'
+import backIcon from '../assets/figma/back-original.svg'
 import { useAppState } from '../state/AppState'
 import { cities, type City } from '../data/mock-data/airQuality'
 
 type Props = { navigate: (path: string) => void }
 const links: Partial<Record<NavigationTab, string>> = { Map: '/map', Favourite: '/favourites', 'AQI Guide': '/guide', Settings: '/settings' }
 function Shell({ title, tab, navigate, children }: Props & { title: string; tab?: NavigationTab; children: ReactNode }) {
-  return <main className="phone-screen"><header className="screen-header">{!tab && <button className="screen-back" onClick={() => navigate('/settings')} aria-label="Back">←</button>}<h1>{title}</h1></header><div className="screen-content">{children}</div>{tab && <div className="screen-nav"><BottomNavigation activeTab={tab} onChange={next => { const path = links[next]; if (path) navigate(path) }} /></div>}</main>
+  return <main className="phone-screen"><header className="screen-header">{!tab && <button className="screen-back" onClick={() => navigate('/settings')} aria-label="Back"><img className="back-icon" src={backIcon} alt="" /></button>}<h1>{title}</h1></header><div className="screen-content">{children}</div>{tab && <div className="screen-nav"><BottomNavigation activeTab={tab} onChange={next => { const path = links[next]; if (path) navigate(path) }} /></div>}</main>
 }
 const levels = [
   { name: 'Good', range: '0–50', letter: 'G', color: '#1b7f46', width: 55, text: 'Air quality is satisfactory and poses little or no risk. Enjoy outdoor activity.' },
@@ -22,7 +23,7 @@ export function GuideScreen({ navigate }: Props) {
 export function FavouritesScreen({ navigate }: Props) {
   const { state, dispatch } = useAppState(); const saved = state.favourites
   const restore = () => dispatch({ type: 'favourites', value: [...new Set<City>([...saved, 'Lahore', 'Islamabad'])] })
-  return <Shell title="Favourites" tab="Favourite" navigate={navigate}><p className="screen-intro">Your saved cities. Sample readings shown for this prototype.</p>{saved.length === 0 ? <div className="favourites-empty"><strong>No saved cities yet</strong><strong>Add the sample cities to get started.</strong></div> : <div className="saved-list">{saved.map(city => <div className="saved-city" key={city}><span className={cities[city].status === 'Good' ? 'reading green' : 'reading red'}>{cities[city].aqi}<small>AQI</small></span><span><strong>{city}</strong><small>{cities[city].status}</small></span><button onClick={() => dispatch({ type: 'toggleFavourite', value: city })}>Remove</button></div>)}</div>}<div className="favourite-actions">{saved.length === 0 && <button onClick={restore}>Add sample cities</button>}{saved.length === 1 && <button onClick={restore}>Restore sample cities</button>}<button onClick={() => { dispatch({ type: 'comparison', value: saved.slice(0, 2) }); navigate('/compare') }}>Compare cities</button></div></Shell>
+  return <Shell title="Favourites" tab="Favourite" navigate={navigate}><p className="screen-intro">Your saved cities. Sample readings shown for this prototype.</p>{saved.length === 0 ? <div className="favourites-empty"><strong>No saved cities yet</strong><strong>Add the sample cities to get started.</strong></div> : <div className="saved-list">{saved.map(city => <div className="saved-city" key={city}><span className={cities[city].status === 'Good' ? 'reading green' : cities[city].status === 'Unhealthy' ? 'reading red' : 'reading orange'}>{cities[city].aqi}<small>AQI</small></span><span><strong>{city}</strong><small>{cities[city].status}</small></span><button aria-label={`Remove ${city} from favourites`} onClick={() => dispatch({ type: 'toggleFavourite', value: city })}>Remove</button></div>)}</div>}<div className="favourite-actions">{saved.length === 0 && <button onClick={restore}>Add sample cities</button>}{saved.length === 1 && <button onClick={restore}>Restore sample cities</button>}<button onClick={() => { dispatch({ type: 'comparison', value: saved.slice(0, 2) }); navigate('/compare') }}>Compare cities</button></div></Shell>
 }
 export function SettingsScreen({ navigate }: Props) {
   const { state, dispatch } = useAppState()

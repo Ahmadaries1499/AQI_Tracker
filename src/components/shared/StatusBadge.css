@@ -9,7 +9,7 @@
   white-space: nowrap;
 }
 .status-badge > span { height: 22.5px; }
-.status-badge--good { width: 74.64px; background: var(--color-status-good); }
-.status-badge--moderate { width: 88.93px; background: var(--color-status-moderate); }
+.status-badge--good { width: 74.64px; background: var(--color-status-good); color: #000; }
+.status-badge--moderate { width: 88.93px; background: var(--color-status-moderate); color: #000; }
 .status-badge--unhealthy { width: 94.29px; background: var(--color-status-unhealthy); }
-.status-badge--sensitive { width: 234.9px; background: var(--color-status-sensitive); }
+.status-badge--sensitive { width: 234.9px; background: var(--color-status-sensitive); color: #000; }

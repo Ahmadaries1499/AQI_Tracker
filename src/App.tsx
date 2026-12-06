@@ -11,7 +11,7 @@ export default function App() {
   useEffect(() => { const update = () => setRoute(window.location.hash || '#/showcase'); window.addEventListener('hashchange', update); return () => window.removeEventListener('hashchange', update) }, [])
   const navigate = (path: string) => { window.location.hash = path }
   const parts = route.slice(2).split('/')
-  const validCity = (value: string | undefined): City => value && value in cities ? value as City : 'Lahore'
+  const validCity = (value: string | undefined): City => value && Object.hasOwn(cities, value) ? value as City : 'Lahore'
   const { dispatch } = useAppState()
   useEffect(() => { if (['city', 'advice', 'trend'].includes(parts[0]) && parts[1] && Object.hasOwn(cities, parts[1])) dispatch({ type: 'city', value: parts[1] as City }) }, [route, dispatch])
   if (route === '#/welcome') return <Welcome navigate={navigate} />
@@ -21,7 +21,7 @@ export default function App() {
   if (parts[0] === 'city') return <CityScreen city={validCity(parts[1])} navigate={navigate} />
   if (parts[0] === 'advice') return <AdviceScreen city={validCity(parts[1])} navigate={navigate} />
   if (parts[0] === 'trend') return <TrendScreen city={validCity(parts[1])} navigate={navigate} />
-  if (parts[0] === 'day') return <DayScreen index={Number.isInteger(Number(parts[1])) ? Number(parts[1]) : 0} city={validCity(parts[2])} navigate={navigate} />
+  if (parts[0] === 'day') return <DayScreen index={Number.isInteger(Number(parts[1])) ? Math.min(6, Math.max(0, Number(parts[1]))) : 0} city={validCity(parts[2])} navigate={navigate} />
   if (parts[0] === 'compare') return <CompareScreen picker={parts[1] === 'choose'} navigate={navigate} />
   if (route === '#/guide') return <GuideScreen navigate={navigate} />
   if (route === '#/favourites') return <FavouritesScreen navigate={navigate} />

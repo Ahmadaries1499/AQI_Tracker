@@ -13,5 +13,5 @@ const variants: Record<AirQualityStatus, { className: string; image: string; sym
 }
 export function AdviceCard({ status }: { status: AirQualityStatus }) {
   const variant = variants[status]
-  return <article className={`advice-card advice-card--${variant.className}`}><div className="advice-card__icon"><img src={variant.image} alt="" /><span>{variant.symbol}</span></div><h3>{variant.title}</h3><p>{variant.description}</p></article>
+  return <article className={`advice-card advice-card--${variant.className}`}><div className="advice-card__icon" aria-hidden="true"><img src={variant.image} alt="" /><span>{variant.symbol}</span></div><h3>{variant.title}</h3><p>{variant.description}</p></article>
 }
