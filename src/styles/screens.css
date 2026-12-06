@@ -1,0 +1,51 @@
+.phone-screen { position: relative; width: 390px; max-width: 100%; min-height: 844px; margin: auto; background: #f8fafc; color: #0f172a; }
+.screen-header { height: 80px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9px; background: white; border-bottom: 1.5px solid #d1def0; position: relative; }
+.screen-header h1 { margin: 0; color: #000; font-size: 24px; line-height: normal; font-weight: 700; }
+.screen-back { position: absolute; left: 16px; bottom: 8px; background: none; border: 0; font-size: 30px; }
+.screen-content { padding-bottom: 85px; }
+.screen-nav { position: absolute; bottom: 0; width: 100%; height: 68.35px; overflow: hidden; }
+.screen-nav .bottom-navigation { width: 349.2px; max-width: none; transform: scale(1.11684); transform-origin: top left; }
+.screen-intro { margin: 14px 16px; font-size: 14px; line-height: 17px; color: #4a5b73; }
+.guide-list { display: grid; gap: 12px; margin: 20px 16px; }
+.guide-card { background: white; border: 1px solid #d1def0; border-radius: 14px; padding: 13px; }
+.guide-card__button { width: 100%; display: flex; align-items: flex-start; gap: 12px; border: 0; padding: 0; background: transparent; color: #0f1b2d; text-align: left; }
+.guide-card__badge { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; font-size: 18px; font-weight: 700; }
+.guide-card__labels { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+.guide-card__labels small { color: #4a5b73; font-size: 13px; }
+.guide-card:nth-child(3) .guide-card__labels { min-height: 74px; justify-content: space-between; }
+.guide-chevron { width: 20px; height: 20px; margin-top: 10px; }
+.guide-chevron.is-open { transform: rotate(90deg); }
+.guide-track { height: 8px; margin-top: 12px; border-radius: 4px; background: #e3eaf3; }
+.guide-track span { display: block; max-width: 100%; height: 8px; border-radius: 4px; }
+.guide-expanded { border-top: 1px solid #d1def0; margin-top: 14px; padding-top: 10px; font-size: 14px; }
+.guide-expanded strong { font-size: 12px; letter-spacing: .04em; color: #4a5b73; }
+.guide-expanded p { margin: 10px 0 5px; }
+.favourites-empty { display: grid; gap: 14px; text-align: center; margin-top: 46px; font-size: 14px; }
+.favourite-actions { display: grid; gap: 20px; margin: 26px 24px; }
+.favourite-actions button, .saved-city button { height: 44px; border: 1px solid #dbe5f1; border-radius: 10px; background: white; color: #0f172a; font-size: 14px; font-weight: 600; }
+.saved-list { margin: 18px 16px; display: grid; gap: 12px; }
+.saved-city { display: flex; gap: 12px; align-items: center; height: 76px; background: white; border: 1px solid #d1def0; border-radius: 14px; padding: 10px; }
+.saved-city > span:nth-child(2) { display: grid; gap: 4px; flex: 1; }
+.saved-city small { font-size: 12px; }
+.saved-city button { padding: 0 12px; }
+.reading { width: 52px; height: 52px; border-radius: 12px; color: white; display: grid; place-content: center; text-align: center; font-size: 20px; font-weight: 700; line-height: 20px; }
+.reading small { font-size: 10px; }.reading.red { background: #c9302c; }.reading.green { background: #1b7f46; }
+.settings-card { margin: 14px 16px 22px; padding: 16px; border: 1px solid #d1def0; border-radius: 14px; background: white; }
+.settings-card:first-child { min-height: 176px; }
+.settings-card strong { font-size: 16px; }.text-slider { display: flex; gap: 10px; align-items: center; color: #4a5b73; margin: 12px 0; }.text-slider input { flex: 1; }.text-slider b { font-size: 24px; }
+.settings-preview { background: #edf3f9; border: 1px solid #d1def0; border-radius: 10px; padding: 10px; }.settings-preview small { font-size: 12px; color: #4a5b73; font-weight: 600; }.settings-preview p { margin: 4px 0 6px; }
+.setting-row { height: 64px; display: flex; align-items: center; justify-content: space-between; }.contrast-toggle { width: 52px; height: 32px; border-radius: 18px; border: 2px solid #4a5b73; background: #e3eaf3; padding: 2px; }.contrast-toggle span { display: block; width: 24px; height: 24px; border-radius: 50%; background: #4a5b73; }.contrast-toggle.active span { transform: translateX(20px); }
+.sources-link { display: flex; justify-content: space-between; align-items: center; width: calc(100% - 40px); height: 56px; margin: 0 20px; padding: 0 12px; background: white; border: 1.5px solid #aaa; border-radius: 10px; font-size: 14px; font-weight: 700; }.sources-link span { font-size: 22px; font-weight: 400; }
+.sources-card { margin: 28px 16px 20px; padding: 16px; background: white; border: 1px solid #d1def0; border-radius: 14px; font-size: 14px; line-height: 17px; }.sources-card h2 { font-size: 16px; margin: 0 0 18px; }.sources-card p { margin: 0 0 32px; }.sources-card p:last-child { margin-bottom: 8px; }
+.sources-card h2 { font-weight: 600; }
+.app-preferences[data-text-size="1"] { --preference-body-size: 16px; --preference-heading-size: 26px; }
+.app-preferences[data-text-size="2"] { --preference-body-size: 18px; --preference-heading-size: 28px; }
+.app-preferences[data-text-size="1"] .phone-screen :is(p, .guide-card__labels, .saved-city, .settings-preview, .sources-card, .search-cities button, .compare-reading, .advice-page li), .app-preferences[data-text-size="2"] .phone-screen :is(p, .guide-card__labels, .saved-city, .settings-preview, .sources-card, .search-cities button, .compare-reading, .advice-page li) { font-size: var(--preference-body-size); line-height: 1.3; }
+.app-preferences[data-text-size="1"] .phone-screen :is(h1, .screen-header h1), .app-preferences[data-text-size="2"] .phone-screen :is(h1, .screen-header h1) { font-size: var(--preference-heading-size); }
+.app-preferences[data-text-size="1"] .phone-screen :is(.bottom-navigation button, .city-actions button, .trend-compare, .favourite-actions button, .saved-city button, .map-search, .compare-tabs button, .compare-dialog button, .health-profile span, .settings-card strong), .app-preferences[data-text-size="2"] .phone-screen :is(.bottom-navigation button, .city-actions button, .trend-compare, .favourite-actions button, .saved-city button, .map-search, .compare-tabs button, .compare-dialog button, .health-profile span, .settings-card strong) { font-size: var(--preference-body-size); }
+.app-preferences[data-text-size="1"] .phone-screen .bottom-navigation button { font-size: 13px; }
+.app-preferences[data-text-size="2"] .phone-screen .bottom-navigation button { font-size: 13.4px; }
+.app-preferences[data-high-contrast="true"] .phone-screen { background: #fff; color: #000; }
+.app-preferences[data-high-contrast="true"] .phone-screen :is(.guide-card, .saved-city, .settings-card, .sources-card, .compare-chart, .compare-reading, .screen-header, .bottom-navigation, .settings-preview) { background: #fff; color: #000; border-color: #000; }
+.app-preferences[data-high-contrast="true"] .phone-screen :is(.screen-intro, .guide-card__labels small, .latest-label, .chart-axis, .chart-days) { color: #000; }
+.app-preferences[data-high-contrast="true"] .phone-screen :is(button, input, select):focus-visible { outline: 3px solid #000; outline-offset: 2px; }

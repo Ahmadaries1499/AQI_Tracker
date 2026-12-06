@@ -1,0 +1,19 @@
+.bottom-navigation { width: 349.2px; max-width: 100%; height: 61.2px; display: grid; grid-template-columns: 73.42fr 88.64fr 92.23fr 87.75fr; padding-right: 7.16px; background: white; border: .9px solid #ddd; }
+.bottom-navigation button { display: flex; flex-direction: column; align-items: center; padding: 8.1px 0 0; border: 0; background: transparent; color: black; font: 600 12.6px/normal var(--font-sans); cursor: pointer; }
+.bottom-navigation img { width: 20.59px; height: 20.7px; object-fit: fill; }
+.bottom-navigation button:nth-child(1) img { width: 19.7px; }
+.bottom-navigation button:nth-child(3) img { width: 24.18px; }
+.health-profile { position: relative; display: flex; align-items: center; justify-content: space-between; width: 315px; max-width: 100%; height: 43.2px; padding: 0 12px 0 18px; border: .9px solid #e2e8f0; border-radius: 10.8px; background: #0f766e; color: white; font: 700 14.4px/normal var(--font-sans); }
+.health-profile img { width: 14.175px; height: 8.1px; margin-right: 5.06px; }
+.health-profile select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.health-profile:focus-within { outline: 2px solid #000; outline-offset: 2px; }
+.advice-card { position: relative; width: 315px; max-width: 100%; height: 184.5px; border: 1.35px solid; border-radius: 14.4px; text-align: center; }
+.advice-card--good { background: #e1ffec; border-color: #115f2e; color: #015420; }
+.advice-card--moderate { background: #ede8d7; border-color: #ffd240; color: #695103; }
+.advice-card--unhealthy { background: #fecaca; border-color: #d85858; color: #763101; }
+.advice-card--sensitive { background: #ede8d7; border-color: #f97316; color: #763101; }
+.advice-card__icon { position: absolute; top: 15.12%; left: 40.86%; width: 18.28%; height: 31.22%; }
+.advice-card__icon img { display: block; width: 100%; height: 100%; }
+.advice-card__icon span { position: absolute; left: 0; right: 0; top: 13%; color: white; font: 700 30.436px/normal var(--font-sans); }
+.advice-card h3 { position: absolute; top: 48.78%; left: 2.86%; right: 2.86%; margin: 0; font: 700 21.6px/normal var(--font-sans); }
+.advice-card p { position: absolute; top: 70.24%; left: 3.43%; right: 3.43%; margin: 0; font: 500 14.4px/normal var(--font-sans); }

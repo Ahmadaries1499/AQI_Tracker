@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-heading);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}

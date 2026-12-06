@@ -1,0 +1,18 @@
+/* Observed Figma values; status and guide colors are intentionally distinct. */
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-heading: #000000;
+  --color-guide-title: #0f1b2d;
+  --color-secondary-text: #4a5b73;
+  --color-guide-border: rgb(82% 87% 94%);
+  --color-guide-track: #e3eaf3;
+  --color-guide-good: #1b7f46;
+  --color-guide-moderate: #f5c400;
+  --color-status-good: #16a34a;
+  --color-status-moderate: #eab308;
+  --color-status-unhealthy: #dc2626;
+  --color-status-sensitive: #f97316;
+  --color-navigation-accent: #0f766e;
+}
